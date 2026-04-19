@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Admin Paneli</h2>
+  <div class="btn-group">
+    <a class="btn btn-outline-primary" href="{{ url_for('manage_users') }}">Kullanıcılar</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('manage_charges') }}">Aylık Borç Ekle</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('manage_debts') }}">Borç Yönetimi</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card p-3 stat-card"><h6>Aktif Kullanıcı</h6><h3>{{ users_count }}</h3></div></div>
+  <div class="col-md-4"><div class="card p-3 stat-card"><h6>Ödenmemiş Borç</h6><h3>{{ unpaid_count }}</h3></div></div>
+  <div class="col-md-4"><div class="card p-3 stat-card"><h6>Toplam Tutar</h6><h3>{{ '%.2f'|format(total_unpaid) }} TL</h3></div></div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5>Son Eklenen Dönem Borçları</h5>
+    <table class="table align-middle">
+      <thead><tr><th>Dönem</th><th>Tutar</th><th>Açıklama</th><th>Tarih</th></tr></thead>
+      <tbody>
+      {% for c in latest_charges %}
+        <tr>
+          <td>{{ c.month_label }}</td>
+          <td>{{ '%.2f'|format(c.amount) }} TL</td>
+          <td>{{ c.description }}</td>
+          <td>{{ c.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="text-muted">Henüz borç girişi yok.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

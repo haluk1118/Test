@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Aylık Borç Girişi</h2>
+  <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Panele Dön</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Yeni Dönem Borcu</h5>
+        <p class="text-muted small">Manuel girdiğiniz dönem borcu otomatik olarak tüm user hesaplarına yansır.</p>
+        <form method="post" class="vstack gap-2">
+          <input class="form-control" name="month_label" placeholder="Örn: Ocak 2026" required>
+          <input class="form-control" name="amount" type="number" min="0" step="0.01" placeholder="Tutar (TL)" required>
+          <textarea class="form-control" name="description" rows="3" placeholder="Açıklama" required></textarea>
+          <button class="btn btn-primary">Borcu Dağıt</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Borç Dönemleri</h5>
+        <table class="table table-striped align-middle">
+          <thead><tr><th>Dönem</th><th>Tutar</th><th>Açıklama</th><th>Tarih</th></tr></thead>
+          <tbody>
+          {% for c in charges %}
+            <tr>
+              <td>{{ c.month_label }}</td>
+              <td>{{ '%.2f'|format(c.amount) }} TL</td>
+              <td>{{ c.description }}</td>
+              <td>{{ c.created_at.strftime('%d.%m.%Y') }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="4" class="text-muted">Kayıt bulunamadı.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

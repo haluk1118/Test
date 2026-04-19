@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="mb-3">Garaj Takip Giriş</h3>
+        <p class="text-muted">Admin ve kullanıcı hesaplarıyla giriş yapın.</p>
+        <form method="post" class="vstack gap-3">
+          <input class="form-control" name="username" placeholder="Kullanıcı adı" required>
+          <input class="form-control" type="password" name="password" placeholder="Şifre" required>
+          <button class="btn btn-primary">Giriş Yap</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+body {
+  background: #f4f6fb;
+}
+
+.card {
+  border: none;
+  border-radius: 14px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #fefefe, #f3f7ff);
+}
+
+.badge-notif {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+}

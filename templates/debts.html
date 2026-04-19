@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Borç Yönetimi</h2>
+  <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Panele Dön</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <table class="table align-middle">
+      <thead><tr><th>Kullanıcı</th><th>Dönem</th><th>Tutar</th><th>Durum</th><th>İşlem</th></tr></thead>
+      <tbody>
+      {% for debt in debts %}
+        <tr>
+          <td>{{ debt.user.full_name }} ({{ debt.user.username }})</td>
+          <td>{{ debt.charge.month_label }}</td>
+          <td>{{ '%.2f'|format(debt.amount) }} TL</td>
+          <td>
+            {% if debt.status == 'paid' %}<span class="badge text-bg-success">Ödendi</span>{% else %}<span class="badge text-bg-warning">Ödenmedi</span>{% endif %}
+          </td>
+          <td>
+            <form method="post">
+              <input type="hidden" name="debt_id" value="{{ debt.id }}">
+              {% if debt.status == 'paid' %}
+                <input type="hidden" name="action" value="mark_unpaid">
+                <button class="btn btn-sm btn-outline-danger">Ödenmedi Yap</button>
+              {% else %}
+                <input type="hidden" name="action" value="mark_paid">
+                <button class="btn btn-sm btn-outline-success">Ödendi Yap</button>
+              {% endif %}
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="text-muted">Borç kaydı yok.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

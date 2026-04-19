@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Kullanıcı Paneli</h2>
+  <div class="badge text-bg-danger fs-6">Toplam Ödenmemiş: {{ '%.2f'|format(total_unpaid) }} TL</div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5>Borç Geçmişi</h5>
+    <table class="table align-middle">
+      <thead><tr><th>Dönem</th><th>Tutar</th><th>Durum</th><th>Ödeme Tarihi</th></tr></thead>
+      <tbody>
+      {% for debt in debts %}
+        <tr>
+          <td>{{ debt.charge.month_label }}<br><small class="text-muted">{{ debt.charge.description }}</small></td>
+          <td>{{ '%.2f'|format(debt.amount) }} TL</td>
+          <td>
+            {% if debt.status == 'paid' %}
+              <span class="badge text-bg-success">Ödendi</span>
+            {% else %}
+              <span class="badge text-bg-warning">Ödenmedi</span>
+            {% endif %}
+          </td>
+          <td>{{ debt.paid_at.strftime('%d.%m.%Y') if debt.paid_at else '-' }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="text-muted">Henüz borç bulunmuyor.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

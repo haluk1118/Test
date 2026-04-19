@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Kullanıcı Yönetimi</h2>
+  <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Panele Dön</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Yeni Kullanıcı</h5>
+        <form method="post" class="vstack gap-2">
+          <input class="form-control" name="full_name" placeholder="Ad Soyad" required>
+          <input class="form-control" name="username" placeholder="Kullanıcı adı" required>
+          <input class="form-control" type="password" name="password" placeholder="Şifre" required>
+          <select class="form-select" name="role">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button class="btn btn-primary">Kaydet</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Kullanıcı Listesi</h5>
+        <table class="table table-striped align-middle">
+          <thead><tr><th>Ad Soyad</th><th>Kullanıcı</th><th>Rol</th><th>Durum</th></tr></thead>
+          <tbody>
+          {% for u in users %}
+            <tr>
+              <td>{{ u.full_name }}</td>
+              <td>{{ u.username }}</td>
+              <td>{{ u.role }}</td>
+              <td>{{ 'Aktif' if u.is_active else 'Pasif' }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
